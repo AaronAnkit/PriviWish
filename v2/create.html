@@ -1,9 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create a PriviWish</title><link rel="stylesheet" href="./styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body class="creator-page"><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">p</span><span>priviwish.</span></a><nav><a href="index.html">Home</a><a href="how.html">How it works</a><button class="theme-toggle" id="theme-toggle">☼ <span>Light mode</span></button><button class="text-button" id="open-auth">Sign in</button></nav></header><main><section class="create-page-head"><p class="eyebrow">YOUR WISH STUDIO / 01</p><h1>Make it <em>personal.</em></h1><p>Take your time. This little space is yours to make something meaningful.</p></section><section class="dedicated-create"><div class="creator-shell"><div class="creator-heading"><span>YOUR WISH STUDIO</span><span>LIVE PREVIEW</span></div><div class="creator"><div class="creator-form"><div class="field-row"><label for="wish-title">Wish title</label><input id="wish-title" maxlength="70" placeholder="A little reminder…"></div><div class="field-row"><label for="wish-message">Your message</label><textarea id="wish-message" maxlength="3000" rows="8" placeholder="Write the thing you wish you could say…"></textarea><div class="field-foot"><span>Make it yours.</span><span id="char-count">0 / 3000</span></div></div><div class="field-row"><label>Choose a mood</label><div class="theme-picker"><button class="theme-option active" data-theme="blush"><span class="theme-swatch blush"></span>Blush</button><button class="theme-option" data-theme="sunset"><span class="theme-swatch sunset"></span>Sunset</button><button class="theme-option" data-theme="midnight"><span class="theme-swatch midnight"></span>Midnight</button><button class="theme-option" data-theme="garden"><span class="theme-swatch garden"></span>Garden</button></div></div><button class="button primary full" id="save-wish">Save this wish ♡</button><p class="form-note" id="form-status">Sign in to save your wishes.</p></div><div class="preview-wrap"><article class="wish-preview theme-blush" id="wish-preview"><div class="preview-content"><span class="preview-kicker">A little note for you</span><h3 id="preview-title">A little reminder…</h3><p id="preview-message">Your words will appear here.</p><span class="preview-heart">♡</span></div></article><p class="preview-caption">Your recipient will see a focused version of this.</p></div></div></div></section></main>  <dialog id="auth-dialog">
-    <form method="dialog" class="dialog-close"><button aria-label="Close" class="close-button">×</button></form>
-    <p class="eyebrow">YOUR LITTLE CORNER</p><h2 id="auth-heading">Welcome back.</h2><p class="auth-subtitle">Sign in to keep your wishes close.</p>
-    <form id="auth-form"><label for="auth-email">Email</label><input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com"><label for="auth-password">Password</label><input type="password" id="auth-password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"><button class="button primary full" id="auth-submit" type="submit">Sign in</button></form>
-    <button class="quiet-link switch-auth" id="switch-auth">New here? Create an account</button><p class="form-note" id="auth-status" aria-live="polite"></p>
-  </dialog>
-  <script src="./theme.js"></script><script src="./app.js"></script>
-</body>
-</html<script src="./theme.js"></script><script src="./app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf8"><meta name="description" content="Create a personal digital wish with PriviWish.">
+<title>Create a PriviWish — Your Wish Studio</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="creator-page">
+<header class="topbar">
+<a class="brand" href="index.html" aria-label="PriviWish home"><span class="brand-mark">p</span><span>priviwish<span class="brand-period">.</span></span></a>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="how.html">How it works</a><button class="theme-toggle" id="theme-toggle">☾ <span>Dark mode</span></button><button class="text-button" id="open-auth">Sign in <span>↗</span></button></nav>
+<button class="mobile-menu" id="mobile-auth" aria-label="Sign in">♡</button>
+</header>
+<main>
+<section class="create-page-head"><p class="eyebrow">YOUR WISH STUDIO / 01</p><h1>Make it <em>personal.</em></h1><p>Take your time. This little space is yours to make something meaningful.</p><a class="back-link" href="index.html">← Back to PriviWish</a></section>
+<section class="dedicated-create">
+<div class="creator-shell">
+<div class="creator-heading"><span>YOUR WISH STUDIO</span><span>LIVE PREVIEW ↗</span></div>
+<div class="creator">
+<div class="creator-form">
+<div class="field-row"><label for="wish-title">Give it a title <span>optional</span></label><input id="wish-title" maxlength="70" placeholder="A little reminder…"></div>
+<div class="field-row"><label for="wish-message">Your message</label><textarea id="wish-message" maxlength="3000" rows="8" placeholder="Write the thing you wish you could say out loud…"></textarea><div class="field-foot"><span>Make it yours.</span><span id="char-count">0 / 3000</span></div></div>
+<div class="field-row"><label>Choose a mood</label><div class="theme-picker">
+<button class="theme-option active" data-theme="blush" type="button"><span class="theme-swatch blush"></span>Blush</button>
+<button class="theme-option" data-theme="sunset" type="button"><span class="theme-swatch sunset"></span>Sunset</button>
+<button class="theme-option" data-theme="midnight" type="button"><span class="theme-swatch midnight"></span>Midnight</button>
+<button class="theme-option" data-theme="garden" type="button"><span class="theme-swatch garden"></span>Garden</button>
+</div></div>
+<button class="button primary full" id="save-wish" type="button">Save this little wish ♡</button><p class="form-note" id="form-status">Sign in to save your wishes.</p>
+</div>
+<div class="preview-wrap"><article class="wish-preview theme-blush" id="wish-preview"><div class="preview-decoration">✳</div><div class="preview-content"><span class="preview-kicker">A little note for you</span><h3 id="preview-title">A little reminder…</h3><p id="preview-message">Your words will appear here.</p><span class="preview-heart">♡</span></div></article><p class="preview-caption">Your recipient will see a focused version of this.</p></div>
+</div></div></section>
+</main>
+<dialog id="auth-dialog">
+<form method="dialog" class="dialog-close"><button aria-label="Close" class="close-button">×</button></form>
+<p class="eyebrow">YOUR LITTLE CORNER</p><h2 id="auth-heading">Welcome back.</h2><p class="auth-subtitle">Sign in to keep your wishes close.</p>
+<form id="auth-form"><label for="auth-email">Email</label><input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com"><label for="auth-password">Password</label><input type="password" id="auth-password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"><button class="button primary full" id="auth-submit" type="submit">Sign in</button></form>
+<button class="quiet-link switch-auth" id="switch-auth">New here? Create an account</button><p class="form-note" id="auth-status" aria-live="polite"></p></dialog>
+<script src="./theme.js"></script><script src="./app.js"></script>
+</body></html>

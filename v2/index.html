@@ -14,7 +14,7 @@
   <header class="topbar">
     <a class="brand" href="./" aria-label="PriviWish home"><span class="brand-mark">p</span><span>priviwish<span class="brand-period">.</span></span></a>
     <nav aria-label="Main navigation">
-      <a href="#moments">Discover</a><a href="#create">Make a wish</a><a href="#how">How it works</a>
+      <a href="index.html">Home</a><a href="how.html">How it works</a><a href="create.html">Create</a><button class="theme-toggle" id="theme-toggle">☼ <span>Light mode</span></button>
       <button class="text-button" id="open-auth">Sign in <span>↗</span></button>
     </nav>
     <button class="mobile-menu" aria-label="Open sign in" id="mobile-auth">♡</button>
@@ -26,7 +26,7 @@
         <p class="eyebrow"><span class="eyebrow-line"></span> THE INTERNET, A LITTLE MORE PERSONAL</p>
         <h1>Make them feel<br><em>the whole thing.</em></h1>
         <p class="lead">Not just a text. Not just a link. A little world made for one person, with all the things you wish you could put into words.</p>
-        <div class="hero-actions"><a class="button primary" href="#create">Make your first wish <span>↗</span></a><button class="button ghost" id="demo-open">Open a little demo <span>↗</span></button></div>
+        <div class="hero-actions"><a class="button primary" href="create.html">Make your first wish <span>↗</span></a><a class="button ghost" href="how.html">See how it works <span>↗</span></a></div>
         <div class="hero-foot"><span class="avatar-stack"><i>♡</i><i>✿</i><i>✦</i></span><span>Made for one person.<br><strong>Remembered for a long time.</strong></span></div>
       </div>
       <div class="hero-stage" aria-label="A collection of digital gift cards">
@@ -81,7 +81,7 @@
       <div class="steps"><article><span>01</span><div class="step-icon">✎</div><h3>Put it into words</h3><p>Write a note, a memory, a confession, or a simple “I'm glad you're here.”</p></article><article><span>02</span><div class="step-icon">✳</div><h3>Dress it up</h3><p>Choose a mood and turn your words into something that feels like them.</p></article><article><span>03</span><div class="step-icon">↗</div><h3>Send the feeling</h3><p>We'll give it a little home and a link they can open whenever they need it.</p></article></div>
     </section>
 
-    <section class="closing-cta"><div class="cta-spark">✳</div><p class="eyebrow">SOMEONE CAME TO MIND?</p><h2>Make a little<br><em>moment of it.</em></h2><a class="button light-button" href="#create">Start your PriviWish <span>↗</span></a><p class="cta-note">Free to make. Made to mean something.</p></section>
+    <section class="closing-cta"><div class="cta-spark">✳</div><p class="eyebrow">SOMEONE CAME TO MIND?</p><h2>Make a little<br><em>moment of it.</em></h2><a class="button light-button" href="create.html">Start your PriviWish <span>↗</span></a><p class="cta-note">Free to make. Made to mean something.</p></section>
     <footer><a class="brand" href="./"><span class="brand-mark">p</span><span>priviwish<span class="brand-period">.</span></span></a><p>Little moments deserve a place to live.</p><span>© PriviWish 2026</span></footer>
   </main>
 
@@ -93,6 +93,6 @@
     <form id="auth-form"><label for="auth-email">Email</label><input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com"><label for="auth-password">Password</label><input type="password" id="auth-password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"><button class="button primary full" id="auth-submit" type="submit">Sign in</button></form>
     <button class="quiet-link switch-auth" id="switch-auth">New here? Create an account</button><p class="form-note" id="auth-status" aria-live="polite"></p>
   </dialog>
-  <script src="./app.js"></script>
+  <script src="./theme.js"></script><script src="./app.js"></script>
 </body>
 </html>

@@ -3,73 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff7f6">
-  <meta name="description" content="Make a little moment someone can keep. Create a PriviWish — a personal digital letter, memory, or surprise.">
+  <meta name="theme-color" content="#171018">
+  <meta name="description" content="Make a personal digital letter, memory, or tiny surprise with PriviWish.">
   <title>PriviWish — Make a moment of it</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="PriviWish home"><span class="brand-mark">p</span><span>priviwish</span></a>
-    <nav><a href="#how">How it works</a><button class="text-button" id="open-auth">Sign in</button></nav>
+    <a class="brand" href="./" aria-label="PriviWish home"><span class="brand-mark">p</span><span>priviwish<span class="brand-period">.</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#moments">Discover</a><a href="#create">Make a wish</a><a href="#how">How it works</a>
+      <button class="text-button" id="open-auth">Sign in <span>↗</span></button>
+    </nav>
+    <button class="mobile-menu" aria-label="Open sign in" id="mobile-auth">♡</button>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="sparkle">✳</span> A little corner of the internet, just for them</p>
-        <h1>Some things are<br><em>better felt</em> than said.</h1>
-        <p class="lead">Make a personal digital wish, letter, or tiny surprise. Send it to someone who makes your world softer.</p>
-        <div class="hero-actions"><a class="button primary" href="#create">Make a PriviWish <span>↗</span></a><a class="quiet-link" href="#how">See how it works</a></div>
-        <div class="tiny-note"><span class="dot"></span> Made with care. Opened with a smile.</div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE INTERNET, A LITTLE MORE PERSONAL</p>
+        <h1>Make them feel<br><em>the whole thing.</em></h1>
+        <p class="lead">Not just a text. Not just a link. A little world made for one person, with all the things you wish you could put into words.</p>
+        <div class="hero-actions"><a class="button primary" href="#create">Make your first wish <span>↗</span></a><button class="button ghost" id="demo-open">Open a little demo <span>↗</span></button></div>
+        <div class="hero-foot"><span class="avatar-stack"><i>♡</i><i>✿</i><i>✦</i></span><span>Made for one person.<br><strong>Remembered for a long time.</strong></span></div>
       </div>
-      <div class="hero-art" aria-label="Illustration of a letter and flowers">
-        <div class="sun"></div><div class="flower flower-one">✿</div><div class="flower flower-two">✿</div>
-        <div class="letter-card"><span class="letter-stamp">♡</span><p>For you,<br>because you<br>make ordinary<br>days feel special.</p><span class="letter-sign">with love, always</span></div>
-        <span class="art-caption">a small thing, with a big heart</span>
+      <div class="hero-stage" aria-label="A collection of digital gift cards">
+        <div class="stage-glow"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-note note-back"><span>FOR YOUR SOFTEST DAYS</span><strong>you make<br>ordinary feel<br><em>like magic.</em></strong><small>— a little note</small></div>
+        <div class="float-note note-front"><span class="note-top">A LITTLE SOMETHING ✳</span><div class="note-stamp">♡</div><h2>Hey,<br><em>you.</em></h2><p>There's a hundred things I love about you. Here's one to start.</p><div class="note-bottom"><span>open when you need it</span><span>✳</span></div></div>
+        <div class="orbit-tag tag-one">made with care</div><div class="orbit-tag tag-two">sent with love ↗</div>
+      </div>
+      <div class="hero-scroll"><span></span> SCROLL TO MAKE SOMETHING</div>
+    </section>
+
+    <section class="marquee" aria-label="PriviWish possibilities"><div>LOVE NOTES <b>✳</b> LITTLE SURPRISES <b>✳</b> DIGITAL MEMORIES <b>✳</b> JUST BECAUSE <b>✳</b> LOVE NOTES <b>✳</b> LITTLE SURPRISES <b>✳</b></div></section>
+
+    <section class="moments-section" id="moments">
+      <div class="section-top"><div><p class="eyebrow">01 / PICK YOUR FEELING</p><h2>Every moment has<br><em>its own little mood.</em></h2></div><p>Choose a vibe. Make it yours.<br>There isn't one way to say something matters.</p></div>
+      <div class="mood-grid">
+        <button class="mood-card mood-blush" data-pick-theme="blush"><span class="mood-number">01</span><span class="mood-art blush-art">♡</span><span class="mood-name">Soft & sentimental</span><span class="mood-caption">For the things you mean deeply.</span><span class="mood-arrow">↗</span></button>
+        <button class="mood-card mood-sunset" data-pick-theme="sunset"><span class="mood-number">02</span><span class="mood-art sunset-art">☼</span><span class="mood-name">Warm & golden</span><span class="mood-caption">For a little sunshine, delivered.</span><span class="mood-arrow">↗</span></button>
+        <button class="mood-card mood-midnight" data-pick-theme="midnight"><span class="mood-number">03</span><span class="mood-art midnight-art">✦</span><span class="mood-name">Late-night feelings</span><span class="mood-caption">For the words after midnight.</span><span class="mood-arrow">↗</span></button>
+        <button class="mood-card mood-garden" data-pick-theme="garden"><span class="mood-number">04</span><span class="mood-art garden-art">❀</span><span class="mood-name">Fresh & blooming</span><span class="mood-caption">For new beginnings and little joys.</span><span class="mood-arrow">↗</span></button>
       </div>
     </section>
 
     <section class="create-section" id="create">
-      <div class="section-heading"><p class="eyebrow">YOUR LITTLE SURPRISE</p><h2>Make it feel like <em>them.</em></h2><p>Start with a message. Add your own kind of magic.</p></div>
-      <div class="creator">
-        <div class="creator-form">
-          <div class="field-row"><label for="wish-title">Wish title <span>optional</span></label><input id="wish-title" maxlength="70" placeholder="A little reminder…"></div>
-          <div class="field-row"><label for="wish-message">Your message</label><textarea id="wish-message" maxlength="3000" placeholder="Write the thing you wish you could say out loud…" rows="7"></textarea><div class="field-foot"><span>Make it yours. No perfect words needed.</span><span id="char-count">0 / 3000</span></div></div>
-          <div class="field-row"><label>Choose a mood</label><div class="theme-picker" role="group" aria-label="Choose a theme">
-            <button class="theme-option active" data-theme="blush"><span class="theme-swatch blush"></span><span>Blush</span></button>
-            <button class="theme-option" data-theme="sunset"><span class="theme-swatch sunset"></span><span>Sunset</span></button>
-            <button class="theme-option" data-theme="midnight"><span class="theme-swatch midnight"></span><span>Midnight</span></button>
-            <button class="theme-option" data-theme="garden"><span class="theme-swatch garden"></span><span>Garden</span></button>
-          </div></div>
-          <button class="button primary full" id="save-wish">Create my PriviWish <span>♡</span></button>
-          <p class="form-note" id="form-status">Sign in to save your wishes and come back to them later.</p>
-        </div>
-        <div class="preview-wrap">
-          <div class="preview-label"><span>LIVE PREVIEW</span><span class="preview-live"><i></i> updating</span></div>
-          <article class="wish-preview theme-blush" id="wish-preview">
-            <div class="preview-decoration">✳</div><div class="preview-content"><span class="preview-kicker">A little note for you</span><h3 id="preview-title">A little reminder…</h3><p id="preview-message">Write something from your heart and watch it come to life here.</p><span class="preview-heart">♡</span></div>
-          </article>
-          <p class="preview-caption">Your recipient will see a beautiful, focused version of this.</p>
+      <div class="create-intro"><p class="eyebrow">02 / MAKE IT YOURS</p><h2>A tiny gift.<br><em>A big feeling.</em></h2><p>Start with the words. We'll help you make the moment around them.</p><div class="create-tip"><span>✳</span><p>Don't overthink it.<br><strong>The most personal things are rarely perfect.</strong></p></div></div>
+      <div class="creator-shell">
+        <div class="creator-heading"><span><i></i> YOUR WISH STUDIO</span><span>LIVE PREVIEW ↗</span></div>
+        <div class="creator">
+          <div class="creator-form">
+            <div class="field-row"><label for="wish-title">Give it a little title <span>optional</span></label><input id="wish-title" maxlength="70" placeholder="A little reminder…"></div>
+            <div class="field-row"><label for="wish-message">What do you want them to know?</label><textarea id="wish-message" maxlength="3000" placeholder="Write the thing you wish you could say out loud…" rows="7"></textarea><div class="field-foot"><span>Make it yours. No perfect words needed.</span><span id="char-count">0 / 3000</span></div></div>
+            <div class="field-row"><label>Choose the mood</label><div class="theme-picker" role="group" aria-label="Choose a theme">
+              <button class="theme-option active" data-theme="blush"><span class="theme-swatch blush"></span><span>Blush</span></button>
+              <button class="theme-option" data-theme="sunset"><span class="theme-swatch sunset"></span><span>Sunset</span></button>
+              <button class="theme-option" data-theme="midnight"><span class="theme-swatch midnight"></span><span>Midnight</span></button>
+              <button class="theme-option" data-theme="garden"><span class="theme-swatch garden"></span><span>Garden</span></button>
+            </div></div>
+            <button class="button primary full" id="save-wish">Save this little wish <span>♡</span></button>
+            <p class="form-note" id="form-status">Sign in to save your wishes and come back to them later.</p>
+          </div>
+          <div class="preview-wrap">
+            <article class="wish-preview theme-blush" id="wish-preview"><div class="preview-decoration">✳</div><div class="preview-content"><span class="preview-kicker">A little note for you</span><h3 id="preview-title">A little reminder…</h3><p id="preview-message">Write something from your heart and watch it come to life here.</p><span class="preview-heart">♡</span></div><span class="preview-side-note">made for you / only you</span></article>
+            <p class="preview-caption">This is the feeling. We'll make the shareable experience next.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="how-section" id="how"><p class="eyebrow">THREE LITTLE STEPS</p><h2>From your heart,<br><em>to their screen.</em></h2><div class="steps"><article><span>01</span><h3>Make it personal</h3><p>Write a note, choose a mood, and make a tiny digital gift that feels like you.</p></article><article><span>02</span><h3>Save your wish</h3><p>Your account keeps your creations together, ready to edit or send when you're happy.</p></article><article><span>03</span><h3>Share the moment</h3><p>Get a private link and QR code. They open it, and your message is there for them.</p></article></div></section>
-    <footer><a class="brand" href="./"><span class="brand-mark">p</span><span>priviwish</span></a><p>Little moments deserve a place to live.</p><span>© PriviWish</span></footer>
+    <section class="how-section" id="how">
+      <div class="section-top"><div><p class="eyebrow">03 / THE LITTLE JOURNEY</p><h2>From your heart,<br><em>to their screen.</em></h2></div><p>A few small steps.<br>One very personal moment.</p></div>
+      <div class="steps"><article><span>01</span><div class="step-icon">✎</div><h3>Put it into words</h3><p>Write a note, a memory, a confession, or a simple “I'm glad you're here.”</p></article><article><span>02</span><div class="step-icon">✳</div><h3>Dress it up</h3><p>Choose a mood and turn your words into something that feels like them.</p></article><article><span>03</span><div class="step-icon">↗</div><h3>Send the feeling</h3><p>We'll give it a little home and a link they can open whenever they need it.</p></article></div>
+    </section>
+
+    <section class="closing-cta"><div class="cta-spark">✳</div><p class="eyebrow">SOMEONE CAME TO MIND?</p><h2>Make a little<br><em>moment of it.</em></h2><a class="button light-button" href="#create">Start your PriviWish <span>↗</span></a><p class="cta-note">Free to make. Made to mean something.</p></section>
+    <footer><a class="brand" href="./"><span class="brand-mark">p</span><span>priviwish<span class="brand-period">.</span></span></a><p>Little moments deserve a place to live.</p><span>© PriviWish 2026</span></footer>
   </main>
+
+  <dialog id="demo-dialog" class="demo-dialog"><button class="close-button" id="demo-close" aria-label="Close demo">×</button><p class="eyebrow">A TINY PREVIEW</p><div class="demo-envelope"><span>♡</span><p>For the person<br>who makes everything<br><em>a little brighter.</em></p><small>tap the feeling, keep the memory</small></div><button class="button primary" id="demo-to-create">Make one of your own ↗</button></dialog>
 
   <dialog id="auth-dialog">
     <form method="dialog" class="dialog-close"><button aria-label="Close" class="close-button">×</button></form>
     <p class="eyebrow">YOUR LITTLE CORNER</p><h2 id="auth-heading">Welcome back.</h2><p class="auth-subtitle">Sign in to keep your wishes close.</p>
-    <form id="auth-form">
-      <label for="auth-email">Email</label><input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com">
-      <label for="auth-password">Password</label><input type="password" id="auth-password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
-      <button class="button primary full" id="auth-submit" type="submit">Sign in</button>
-    </form>
-    <button class="quiet-link switch-auth" id="switch-auth">New here? Create an account</button>
-    <p class="form-note" id="auth-status" aria-live="polite"></p>
+    <form id="auth-form"><label for="auth-email">Email</label><input type="email" id="auth-email" required autocomplete="email" placeholder="you@example.com"><label for="auth-password">Password</label><input type="password" id="auth-password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"><button class="button primary full" id="auth-submit" type="submit">Sign in</button></form>
+    <button class="quiet-link switch-auth" id="switch-auth">New here? Create an account</button><p class="form-note" id="auth-status" aria-live="polite"></p>
   </dialog>
   <script src="./app.js"></script>
 </body>

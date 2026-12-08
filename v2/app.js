@@ -1,9 +1,9 @@
 /* PriviWish v2 foundation
- * Set SUPABASE_URL and SUPABASE_ANON_KEY below after creating the Supabase project.
- * The anon/publishable key is safe for browser use only when RLS is enabled.
+ * Supabase URL and publishable key are intended for browser use.
+ * Keep database passwords and secret/service_role keys out of this file.
  */
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://vrjpculhkowdxxiylzfe.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_MUUBHn2e_n-zFdoZZWIR7g_dbFYDREg";
 const supabaseReady = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
 const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -48,7 +48,7 @@ $("switch-auth").addEventListener("click", () => openAuth(authMode === "signin" 
 $("auth-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!db) {
-    $("auth-status").textContent = "Auth isn't connected yet. Add your Supabase project URL and anon key in app.js, then try again.";
+    $("auth-status").textContent = "Auth isn't connected yet. Check the Supabase project URL and publishable key in app.js, then try again.";
     return;
   }
   const email = $("auth-email").value.trim();
@@ -116,7 +116,7 @@ async function restoreSession() {
   currentUser = data.session?.user || null;
   if (currentUser) {
     $("open-auth").textContent = "My account";
-    $("form-status").textContent = "You're signed in. Your wishes will be saved to your account.";
+    $("form-status").textContent = "You're signed in. Your wishes will be saved to your account";
   }
   db.auth.onAuthStateChange((_event, session) => {
     currentUser = session?.user || null;

@@ -58,10 +58,10 @@ $("auth-form").addEventListener("submit", async (event) => {
   try {
     const result = authMode === "signin"
       ? await db.auth.signInWithPassword({ email, password })
-      : await db.auth.signUp({ email, password });
+      : await db.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
     if (result.error) throw result.error;
     $("auth-status").textContent = authMode === "signup"
-      ? "Check your email to confirm your account, then sign in."
+      ? "Check your email to confirm your account. After you click the link, PriviWish will sign you in automatically if the verification session is returned."
       : "You're signed in. Your wishes will be saved to your account.";
     if (authMode === "signin") {
       currentUser = result.data.user;
@@ -112,16 +112,31 @@ async function restoreSession() {
     $("form-status").textContent = "Preview mode — connect Supabase to enable accounts and saved wishes.";
     return;
   }
-  const { data } = await db.auth.getSession();
+
+  // Listen first so we don't miss the SIGNED_IN event while Supabase
+  // processes the email-verification callback from the URL.
+  db.auth.onAuthStateChange((event, session) => {
+    currentUser = session?.user || null;
+    $("open-auth").textContent = currentUser ? "My account" : "Sign in";
+    if (event === "SIGNED_IN" && currentUser) {
+      $("form-status").textContent = "You're signed in! Your wishes will be saved to your account. ♡";
+      if ($("auth-dialog").open) $("auth-dialog").close();
+    }
+  });
+
+  // Supabase JS v2 detects and stores a returned auth session from the URL.
+  const { data, error } = await db.auth.getSession();
+  if (error) {
+    $("form-status").textContent = "Couldn't restore your session: " + error.message;
+    return;
+  }
   currentUser = data.session?.user || null;
   if (currentUser) {
     $("open-auth").textContent = "My account";
-    $("form-status").textContent = "You're signed in. Your wishes will be saved to your account";
+    $("form-status").textContent = "You're signed in. Your wishes will be saved to your account. ♡";
+  } else if (window.location.hash.includes("error")) {
+    $("form-status").textContent = "Verification callback returned an error. Please request a fresh verification email.";
   }
-  db.auth.onAuthStateChange((_event, session) => {
-    currentUser = session?.user || null;
-    $("open-auth").textContent = currentUser ? "My account" : "Sign in";
-  });
 }
 updatePreview();
 restoreSession();
